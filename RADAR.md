@@ -1,55 +1,46 @@
 # LLM Serving Issue Radar
 
-_Last run: 2026-11-28T13:22+00:00_
+_Last run: 2026-11-29T13:22+00:00_
 
-**8 issues** — sgl-project/sglang: 4, vllm-project/vllm: 4 — 🆕 **8 new** since last run
+**11 issues** — sgl-project/sglang: 1, vllm-project/vllm: 10 — 🆕 **11 new** since last run
 
 ## Contents
 
-- [Scheduler / Batching](#scheduler--batching) — 1
-- [KV Cache / Connector / PD Disagg](#kv-cache--connector--pd-disagg) — 2
-- [Attention Backend](#attention-backend) — 1
-- [Quantization](#quantization) — 2
-- [Performance / Memory / OOM](#performance--memory--oom) — 1
-- [Build / Install / Platform](#build--install--platform) — 1
-
-## Scheduler / Batching
-
-### vllm-project/vllm
-
-- [Bug] 🆕 [#70508](https://github.com/vllm-project/vllm/issues/70508) [Bug]: Missing multimodal encoder payload kills EngineCore instead of failing the request
-
-## KV Cache / Connector / PD Disagg
-
-### sgl-project/sglang
-
-- [other] 🆕 [#53698](https://github.com/sgl-project/sglang/issues/53698) [PD][RFC] Versioned wire format for the PD control plane
-
-### vllm-project/vllm
-
-- [RFC] 🆕 [#70424](https://github.com/vllm-project/vllm/issues/70424) [RFC]: let the served model write its own KV cache from per-layer inputs
-
-## Attention Backend
-
-### vllm-project/vllm
-
-- [RFC] 🆕 [#70505](https://github.com/vllm-project/vllm/issues/70505) [RFC][HiSparse]: Asymmetric residency priority for index-sharing sparse-MLA models: keep the owner layer's pages resident, host-read the share layers
+- [Quantization](#quantization) — 3
+- [Distributed / TP / PP / EP](#distributed--tp--pp--ep) — 5
+- [New Model Integration](#new-model-integration) — 1
+- [Sampling / Speculative Decoding](#sampling--speculative-decoding) — 2
 
 ## Quantization
 
 ### sgl-project/sglang
 
-- [Bug] 🆕 [#53652](https://github.com/sgl-project/sglang/issues/53652) [Bug] ROCm Qwen3.5 MoE FP8: decode CUDA graph capture fails at batch size > 1
-- [Feature] 🆕 [#53739](https://github.com/sgl-project/sglang/issues/53739) [Feature] AWQ: Decide fused-layer precision from the checkpoint's tensor manifest instead of `packed_modules_mapping`
-
-## Performance / Memory / OOM
-
-### sgl-project/sglang
-
-- [Perf] 🆕 ⚠maintainer-authored [#53712](https://github.com/sgl-project/sglang/issues/53712) [Perf] hicache: copy-engine transfers for MiniMax-M3.1 host pool
-
-## Build / Install / Platform
+- [Feature] 🆕 [#53791](https://github.com/sgl-project/sglang/issues/53791) [Feature][NPU] Support MemFabric-backed Engram host offload on Ascend A3/A5
 
 ### vllm-project/vllm
 
-- [Feature] 🆕 [#70492](https://github.com/vllm-project/vllm/issues/70492) [Feature]: Intel XPU batch invariant
+- [Bug] 🆕 [#70591](https://github.com/vllm-project/vllm/issues/70591) [Bug] DeepSeek-V4-Flash-Vision-Exp hangs at vision encoder cache profiling on 2x GB10 (sm_121) TP=2
+- [RFC] 🆕 [#70539](https://github.com/vllm-project/vllm/issues/70539) [RFC]: Landing QuACK kernels in vLLM
+
+## Distributed / TP / PP / EP
+
+### vllm-project/vllm
+
+- [Bug] 🆕 [#70628](https://github.com/vllm-project/vllm/issues/70628) [Bug]: LoRA on NemotronH latent-MoE projections (fc1_latent_proj / fc2_latent_proj) loads silently and is never applied
+- [Bug] 🆕 [#70625](https://github.com/vllm-project/vllm/issues/70625) [Bug] StatelessProcessGroup.all_reduce silently ignores unsupported ReduceOp (e.g., ReduceOp.AVG), returning unreduced rank-0 tensor without error
+- [Bug] 🆕 [#70568](https://github.com/vllm-project/vllm/issues/70568) [Bug]: fused_a_gemm_kernel (dsv3_fused_a_gemm.cu): all 32 lanes of warp 4 run mbarrier.init on the same barriers
+- [Bug] 🆕 [#70559](https://github.com/vllm-project/vllm/issues/70559) [Bug]: ExampleConnector: a prompt one token longer than a stored block-aligned prompt takes the server down (negative matched-token count, or a load of a folder that was never stored)
+- [Bug] 🆕 [#70537](https://github.com/vllm-project/vllm/issues/70537) [Bug]:  Qwen3.8-Flash-Next BF16 fails to load on v0.34.0 (input_mix_weight_down_block_inject.weight.2 not initialized)
+
+## New Model Integration
+
+### vllm-project/vllm
+
+- [Bug] 🆕 [#70574](https://github.com/vllm-project/vllm/issues/70574) [Bug]: vllm bench serve accepts --goodput e2el for pooling but omits request goodput
+
+## Sampling / Speculative Decoding
+
+### vllm-project/vllm
+
+- [Bug] 🆕 [#70573](https://github.com/vllm-project/vllm/issues/70573) [Bug]:
+- [Bug] 🆕 [#70538](https://github.com/vllm-project/vllm/issues/70538) [Bug]: DFlash2 probabilistic drafting emits runs of token 0 ("!!!!") on Qwen3.8-27B; 31840cf safety guards never landed

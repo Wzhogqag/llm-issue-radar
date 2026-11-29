@@ -9,7 +9,7 @@
 
 # Tracking
 
-_4 issues tracked. Refreshed 2026-11-28 13:22 UTC._
+_4 issues tracked. Refreshed 2026-11-29 13:22 UTC._
 
 ## sgl-project/sglang#31424  [Perf] Speed up HiCache host buffer allocation: use `MAP_PRIVATE` + `madvise` instead of `MAP_SHARED | MAP_POPULATE`
 
@@ -59,7 +59,7 @@ _4 issues tracked. Refreshed 2026-11-28 13:22 UTC._
 - 2026-07-28 04:46 💬 commented by @maheshrbapatu — @effi-ofer is there any slack channel where this working is being discussing? It will great to know 
 - 2026-07-28 07:51 💬 commented by @effi-ofer — Hey @maheshrbapatu send me your email please (effio@il.ibm.com) and I'll book a meeting.
 - 2026-08-29 08:35 🔗 cross-referenced by @akalin9507 — PR [https://github.com/vllm-project/vllm/pull/54327](https://github.com/vllm-project/vllm/pull/54327) (open)
-- 2026-09-01 13:22 🔗 cross-referenced by @effi-ofer — issue [https://github.com/vllm-project/vllm/issues/54777](https://github.com/vllm-project/vllm/issues/54777) (open)
+- 2026-09-01 13:22 🔗 cross-referenced by @effi-ofer — issue [https://github.com/vllm-project/vllm/issues/54777](https://github.com/vllm-project/vllm/issues/54777) (closed)
 - 2026-09-01 13:52 🔗 cross-referenced by @akalin9507 — issue [https://github.com/vllm-project/vllm/issues/54779](https://github.com/vllm-project/vllm/issues/54779) (open)
 - 2026-10-27 01:53 💬 commented by @github-actions[bot] — This issue has been automatically marked as stale because it has not had any activity within 90 days
 - 2026-11-27 01:39 💬 commented by @github-actions[bot] — This issue has been automatically closed due to inactivity. Please feel free to reopen if you feel i
