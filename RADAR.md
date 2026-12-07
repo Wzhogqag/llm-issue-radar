@@ -1,54 +1,80 @@
 # LLM Serving Issue Radar
 
-_Last run: 2026-12-06T13:22+00:00_
+_Last run: 2026-12-07T13:24+00:00_
 
-**13 issues** — sgl-project/sglang: 5, vllm-project/vllm: 8 — 🆕 **13 new** since last run
+**15 issues** — sgl-project/sglang: 6, vllm-project/vllm: 9 — 🆕 **15 new** since last run
 
 ## Contents
 
-- [KV Cache / Connector / PD Disagg](#kv-cache--connector--pd-disagg) — 1
-- [Quantization](#quantization) — 4
-- [Sampling / Speculative Decoding](#sampling--speculative-decoding) — 3
-- [Serving / OpenAI API / Streaming](#serving--openai-api--streaming) — 2
-- [Build / Install / Platform](#build--install--platform) — 3
+- [Scheduler / Batching](#scheduler--batching) — 1
+- [KV Cache / Connector / PD Disagg](#kv-cache--connector--pd-disagg) — 2
+- [Attention Backend](#attention-backend) — 2
+- [Quantization](#quantization) — 3
+- [Distributed / TP / PP / EP](#distributed--tp--pp--ep) — 3
+- [New Model Integration](#new-model-integration) — 1
+- [Sampling / Speculative Decoding](#sampling--speculative-decoding) — 2
+- [Uncategorized](#uncategorized) — 1
+
+## Scheduler / Batching
+
+### sgl-project/sglang
+
+- [RFC] 🆕 [#55997](https://github.com/sgl-project/sglang/issues/55997) [RFC] Expert-Aware Decode Batching for Paged Experts
 
 ## KV Cache / Connector / PD Disagg
 
+### sgl-project/sglang
+
+- [Feature] 🆕 [#55922](https://github.com/sgl-project/sglang/issues/55922) [Feature] [RFC] Add an optional MFlashKV backend to the SGLang Unified Cache Linker
+
 ### vllm-project/vllm
 
-- [RFC] 🆕 [#72123](https://github.com/vllm-project/vllm/issues/72123) [RFC]: A spill guard on `BlockPool`, and a value-ranked host KV tier for hybrid models
+- [RFC] 🆕 [#72414](https://github.com/vllm-project/vllm/issues/72414) [RFC]: NixlConnector — bound prefiller KV pinning so one backed-up decoder cannot stall a shared prefiller
+
+## Attention Backend
+
+### sgl-project/sglang
+
+- [RFC] 🆕 [#55951](https://github.com/sgl-project/sglang/issues/55951) [RFC] Resident Block-Sparse Split-KV Attention for Hopper dLLM Block Extend
+
+### vllm-project/vllm
+
+- [RFC] 🆕 [#72415](https://github.com/vllm-project/vllm/issues/72415) [RFC] Resident Paged Block-Sparse FA4 Dispatch for DiffusionGemma on Hopper
 
 ## Quantization
 
 ### sgl-project/sglang
 
-- [Bug] 🆕 [#55739](https://github.com/sgl-project/sglang/issues/55739) [Bug] Qwen4 (`qwen4` branch): `--kv-cache-dtype nvfp4` crashes at startup with `KeyError: 'float4_e2m1fn_x2'` instead of an argument error
-- [Bug] 🆕 [#55722](https://github.com/sgl-project/sglang/issues/55722) [Bug] H20: no BF16 fused-MoE Triton config at E=128,N=768 in triton_3_8_0 (H20 ships FP8 only)
-- [other] 🆕 [#55744](https://github.com/sgl-project/sglang/issues/55744) [Playground] Verified cell: rtxpro6000 / 35b-a3b / fp8 / dflash2 / single
-- [RFC] 🆕 [#55729](https://github.com/sgl-project/sglang/issues/55729) [RFC] Landing QuACK kernels in SGLang
+- [no-prefix] 🆕 ⚠no-prefix [#55996](https://github.com/sgl-project/sglang/issues/55996) NPU Model Coverage & Automated Validation
+
+### vllm-project/vllm
+
+- [Bug] 🆕 [#72477](https://github.com/vllm-project/vllm/issues/72477) [Bug]: _quantize_pad_fp8_kernel overflows int32 token-stride offsets (s * stride_xs and s * stride_ys)
+- [Bug] 🆕 [#72398](https://github.com/vllm-project/vllm/issues/72398) [Bug][Batch Invariance] Muse Spark Open is not batch-invariant under VLLM_BATCH_INVARIANT=1
+
+## Distributed / TP / PP / EP
+
+### vllm-project/vllm
+
+- [RFC] 🆕 [#72416](https://github.com/vllm-project/vllm/issues/72416) [RFC]: Inference re-transmit for sharded weight transfer: a worker pulls from a worker
+- [RFC] 🆕 [#72471](https://github.com/vllm-project/vllm/issues/72471) [RFC]: Direct GPU-to-GPU writes for Radeon RDNA4
+- [other] 🆕 ⚠maintainer-authored [#72417](https://github.com/vllm-project/vllm/issues/72417) [Chore]: Burn down the ty baseline
+
+## New Model Integration
+
+### sgl-project/sglang
+
+- [Feature] 🆕 [#55925](https://github.com/sgl-project/sglang/issues/55925) [Feature] Evaluate MFlashKV integration for SSD-backed KV caching
 
 ## Sampling / Speculative Decoding
 
 ### vllm-project/vllm
 
-- [Bug] 🆕 [#72166](https://github.com/vllm-project/vllm/issues/72166) [Bug]: Passing boolean `false` for integer `logprobs` / `prompt_logprobs` returns HTTP 200 and silently **enables** logprobs (`0`) instead of rejecting with HTTP 400
-- [Bug] 🆕 [#72149](https://github.com/vllm-project/vllm/issues/72149) [Bug]: Qwen4-35B-A3B-FP8 drops reasoning_tokens to 0 and enters infinite tool-call loop in multi-turn agentic workflows when reasoning_effort is low/high (works cleanly with reasoning_effort=none)
-- [Feature] 🆕 [#72138](https://github.com/vllm-project/vllm/issues/72138) [Feature]: Separate cap for prompt logprobs, so the KV cache sizing warmup doesn't reserve them for deployments that never request them
+- [Bug] 🆕 [#72390](https://github.com/vllm-project/vllm/issues/72390) [Bug]: Startup hangs in FlashInfer attention warmup with TP>1 + PP>1 + speculative decoding
+- [RFC] 🆕 [#72387](https://github.com/vllm-project/vllm/issues/72387) [RFC]: Support `thinking_temperature` for separate thinking and answer sampling
 
-## Serving / OpenAI API / Streaming
+## Uncategorized
 
 ### sgl-project/sglang
 
-- [Bug] 🆕 [#55761](https://github.com/sgl-project/sglang/issues/55761) [Bug] Audio parts sent to a multimodal model without audio input are silently dropped (HTTP 200, no audio features)
-
-### vllm-project/vllm
-
-- [Bug] 🆕 [#72137](https://github.com/vllm-project/vllm/issues/72137) [Bug]: Rust frontend tokenizes oversized prompts before length check, delaying concurrent requests
-
-## Build / Install / Platform
-
-### vllm-project/vllm
-
-- [Bug] 🆕 [#72133](https://github.com/vllm-project/vllm/issues/72133) [Bug]: LFM2-8B-A1B fails to start with a CUDA scatter/gather assertion during graph capture
-- [Bug] 🆕 [#72122](https://github.com/vllm-project/vllm/issues/72122) [Bug]: Rust frontend: concurrent multimodal requests that carry the same images stall for minutes (Python frontend: ~1 s)
-- [Feature] 🆕 ⚠maintainer-authored [#72156](https://github.com/vllm-project/vllm/issues/72156) [Feature][ROCm]: EP fault-tolerance support (bounded all2all waits + rank masking) in a ROCm all2all backend (MoRI or ROCm DeepEP LL)
+- [Feature] 🆕 [#55958](https://github.com/sgl-project/sglang/issues/55958) [Feature] Keenable as an opt-in SGLANG_WEB_SEARCH_PROVIDER for built-in web search
