@@ -1,90 +1,69 @@
 # LLM Serving Issue Radar
 
-_Last run: 2026-12-14T13:28+00:00_
+_Last run: 2026-12-15T13:26+00:00_
 
-**19 issues** — sgl-project/sglang: 3, vllm-project/vllm: 16 — 🆕 **19 new** since last run
+**13 issues** — sgl-project/sglang: 3, vllm-project/vllm: 10 — 🆕 **13 new** since last run
 
 ## Contents
 
-- [Scheduler / Batching](#scheduler--batching) — 3
-- [KV Cache / Connector / PD Disagg](#kv-cache--connector--pd-disagg) — 3
-- [Quantization](#quantization) — 3
+- [Scheduler / Batching](#scheduler--batching) — 2
+- [Attention Backend](#attention-backend) — 1
+- [Quantization](#quantization) — 2
 - [Distributed / TP / PP / EP](#distributed--tp--pp--ep) — 1
 - [New Model Integration](#new-model-integration) — 1
-- [Sampling / Speculative Decoding](#sampling--speculative-decoding) — 1
-- [Serving / OpenAI API / Streaming](#serving--openai-api--streaming) — 3
+- [Sampling / Speculative Decoding](#sampling--speculative-decoding) — 4
 - [Performance / Memory / OOM](#performance--memory--oom) — 1
-- [Build / Install / Platform](#build--install--platform) — 3
+- [Build / Install / Platform](#build--install--platform) — 1
 
 ## Scheduler / Batching
 
 ### sgl-project/sglang
 
-- [other] 🆕 ⚠maintainer-authored [#58029](https://github.com/sgl-project/sglang/issues/58029) [CI] 5090-sm2 and 5090-sm5 hosts: nvidia-smi hangs in Install dependencies, every job times out after 20 min
+- [Bug] 🆕 [#58450](https://github.com/sgl-project/sglang/issues/58450) [Bug] UnifiedRadixCache.release_host_resources() destroys host pools without waiting for _fenced_write_acks
+- [Bug] 🆕 [#58443](https://github.com/sgl-project/sglang/issues/58443) [Bug] get_scheduler_metadata silently accepts negative cache_seqlens at plan time
+
+## Attention Backend
 
 ### vllm-project/vllm
 
-- [Bug] 🆕 [#74260](https://github.com/vllm-project/vllm/issues/74260) [Bug]: GLM-5.3-Flash: the engine's per-item video budget disagrees with vllm-rs (scoped kwargs ignored, some frame counts exceed it)
-- [RFC] 🆕 [#74197](https://github.com/vllm-project/vllm/issues/74197) [RFC]: Per-Iteration Prefill & Decode Scheduler Telemetry (--scheduler-iteration-telemetry)
-
-## KV Cache / Connector / PD Disagg
-
-### vllm-project/vllm
-
-- [RFC] 🆕 [#74253](https://github.com/vllm-project/vllm/issues/74253) [RFC] Decouple ReplaySSM rings from paged KV cache and support P/D disaggregation for GDN and Mamba2
-- [RFC] 🆕 [#74238](https://github.com/vllm-project/vllm/issues/74238) [RFC]: [KV Connector] Align newly allocated decode KV blocks with prefill runs for NIXL pulls
-- [RFC] 🆕 [#74195](https://github.com/vllm-project/vllm/issues/74195) [RFC]: Unify MooncakeConnector startup configuration and report effective settings
+- [Bug] 🆕 [#74596](https://github.com/vllm-project/vllm/issues/74596) [Bug]: causal_conv1d_fn() calls .resize_() on caller metadata.batch_ptr inside Triton grid(META)
 
 ## Quantization
 
-### sgl-project/sglang
-
-- [other] 🆕 [#58049](https://github.com/sgl-project/sglang/issues/58049) [NPU] Follow-up: align FP8 SwiGLU clamp-before-SiLU and move npu_clipped_swiglu into sgl-kernel-npu
-
 ### vllm-project/vllm
 
-- [Bug] 🆕 [#74215](https://github.com/vllm-project/vllm/issues/74215) [Bug]: torch.ops._C.gptq_shuffle: SIGFPE (exit 136) when bit == 0 — unguarded host division at q_gemm.cu:1491
-- [Bug] 🆕 [#74211](https://github.com/vllm-project/vllm/issues/74211) [Bug]: https://github.com/vllm-project/vllm/issues/new?template=bug.yml
+- [Bug] 🆕 [#74630](https://github.com/vllm-project/vllm/issues/74630) [Bug]: CompressedTensorsWNA8O8Int._take_act_scale() breaks CUDA Graph pointer stability on reload_weights()
+- [RFC] 🆕 [#74552](https://github.com/vllm-project/vllm/issues/74552) [RFC]: Expert-wise MoE offloading on NVLink-C2C coherent systems (GH200 / GB200) with NUMA-placed expert tensors
 
 ## Distributed / TP / PP / EP
 
 ### vllm-project/vllm
 
-- [Bug] 🆕 [#74192](https://github.com/vllm-project/vllm/issues/74192) [Bug]: Default `opencv` video decoder reads browser-recorded WebM at a wrong frame rate and samples too few frames
+- [Bug] 🆕 [#74632](https://github.com/vllm-project/vllm/issues/74632) [Bug][XPU]: pipeline parallelism hangs during engine start-up in the default graphs mode
 
 ## New Model Integration
 
 ### vllm-project/vllm
 
-- [Feature] 🆕 [#74250](https://github.com/vllm-project/vllm/issues/74250) [Feature]: Support inline compaction_trigger input items for Codex remote compaction v2
+- [RFC] 🆕 [#74604](https://github.com/vllm-project/vllm/issues/74604) [RFC]: Add Heterogeneous runner to vllm-ci
 
 ## Sampling / Speculative Decoding
 
 ### vllm-project/vllm
 
-- [Bug] 🆕 [#74200](https://github.com/vllm-project/vllm/issues/74200) [Bug]: DynamicVideoBackend silently samples a single frame when the source fps is 0 but duration is known
-
-## Serving / OpenAI API / Streaming
-
-### sgl-project/sglang
-
-- [RFC] 🆕 [#57998](https://github.com/sgl-project/sglang/issues/57998) [RFC] EPD: Let Prefill provide the final multimodal prompt layout to Decode
-
-### vllm-project/vllm
-
-- [Bug] 🆕 [#74293](https://github.com/vllm-project/vllm/issues/74293) [Bug]: MRV2 uses pinned host pointers directly for prompt embeddings on platforms with distinct UVA addresses
-- [Bug] 🆕 [#74196](https://github.com/vllm-project/vllm/issues/74196) [Bug]: Responses store is per API server process: with `--data-parallel-size > 1` or `--api-server-count > 1`, stored responses return 404 at random
+- [Bug] 🆕 [#74634](https://github.com/vllm-project/vllm/issues/74634) [Bug]: Qwen4Exp MTP drafter reads every checkpoint shard (target experts included) at load time
+- [Bug] 🆕 [#74562](https://github.com/vllm-project/vllm/issues/74562) [Bug]: FlexAttention hits the dynamo recompile limit on Gemma 3 (sliding-window + full layers)
+- [Bug] 🆕 [#74612](https://github.com/vllm-project/vllm/issues/74612) [Bug]: Mamba checkpoint missing from CPU cache after async MTP decode
+- [no-prefix] 🆕 ⚠no-prefix [#74618](https://github.com/vllm-project/vllm/issues/74618) Follow-up to #70767: structured output and BOS-sensitivity — regression and opt-in mitigation
 
 ## Performance / Memory / OOM
 
-### vllm-project/vllm
+### sgl-project/sglang
 
-- [no-prefix] 🆕 ⚠no-prefix [#74189](https://github.com/vllm-project/vllm/issues/74189) Feature request: opt-in early pre-compile of the Triton driver stub at engine startup (avoids gcc OOM/segfault on low-memory machines)
+- [no-prefix] 🆕 ⚠no-prefix [#58440](https://github.com/sgl-project/sglang/issues/58440) DeepSeek-V4.1-Flash-1214: BOS-sensitive short-context collapse — regression and opt-in mitigation
 
 ## Build / Install / Platform
 
 ### vllm-project/vllm
 
-- [Bug] 🆕 [#74271](https://github.com/vllm-project/vllm/issues/74271) [Bug][ROCm]: `import vllm` makes triton-rocm's libtriton segfault when it loads afterwards
-- [Bug] 🆕 [#74261](https://github.com/vllm-project/vllm/issues/74261) [Bug]: Rust frontend: `vllm-rs render` memory grows with the number of multimodal requests it prepares at once, and nothing bounds it
-- [RFC] 🆕 [#74188](https://github.com/vllm-project/vllm/issues/74188) [RFC]: Restore Triton top-k/top-p filtering on XPU after #66792
+- [Bug] 🆕 [#74610](https://github.com/vllm-project/vllm/issues/74610) [Bug]: [CPU Backend] ARM auto binding assumes no SMT and shares reserved physical cores with workers
