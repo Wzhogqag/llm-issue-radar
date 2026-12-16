@@ -1,69 +1,65 @@
 # LLM Serving Issue Radar
 
-_Last run: 2026-12-15T13:26+00:00_
+_Last run: 2026-12-16T13:22+00:00_
 
-**13 issues** — sgl-project/sglang: 3, vllm-project/vllm: 10 — 🆕 **13 new** since last run
+**12 issues** — sgl-project/sglang: 3, vllm-project/vllm: 9 — 🆕 **12 new** since last run
 
 ## Contents
 
-- [Scheduler / Batching](#scheduler--batching) — 2
-- [Attention Backend](#attention-backend) — 1
-- [Quantization](#quantization) — 2
-- [Distributed / TP / PP / EP](#distributed--tp--pp--ep) — 1
-- [New Model Integration](#new-model-integration) — 1
-- [Sampling / Speculative Decoding](#sampling--speculative-decoding) — 4
-- [Performance / Memory / OOM](#performance--memory--oom) — 1
+- [KV Cache / Connector / PD Disagg](#kv-cache--connector--pd-disagg) — 3
+- [Quantization](#quantization) — 1
+- [Distributed / TP / PP / EP](#distributed--tp--pp--ep) — 3
+- [Sampling / Speculative Decoding](#sampling--speculative-decoding) — 2
+- [Serving / OpenAI API / Streaming](#serving--openai-api--streaming) — 2
 - [Build / Install / Platform](#build--install--platform) — 1
 
-## Scheduler / Batching
-
-### sgl-project/sglang
-
-- [Bug] 🆕 [#58450](https://github.com/sgl-project/sglang/issues/58450) [Bug] UnifiedRadixCache.release_host_resources() destroys host pools without waiting for _fenced_write_acks
-- [Bug] 🆕 [#58443](https://github.com/sgl-project/sglang/issues/58443) [Bug] get_scheduler_metadata silently accepts negative cache_seqlens at plan time
-
-## Attention Backend
+## KV Cache / Connector / PD Disagg
 
 ### vllm-project/vllm
 
-- [Bug] 🆕 [#74596](https://github.com/vllm-project/vllm/issues/74596) [Bug]: causal_conv1d_fn() calls .resize_() on caller metadata.batch_ptr inside Triton grid(META)
+- [Bug] 🆕 [#74928](https://github.com/vllm-project/vllm/issues/74928) [Bug]: Hybrid and token-only ALL-pooling models enable prefix caching by default for 0 hits and waste KV/Mamba cache
+- [Feature] 🆕 [#74947](https://github.com/vllm-project/vllm/issues/74947) [Feature]: Process-checkpoint lifecycle endpoints for pooling engines
+- [Feature] 🆕 [#74930](https://github.com/vllm-project/vllm/issues/74930) [Feature]: Support per-GPU RDMA device_name mapping (JSON/dict/file) in MooncakeConnector and MooncakeStore
 
 ## Quantization
 
 ### vllm-project/vllm
 
-- [Bug] 🆕 [#74630](https://github.com/vllm-project/vllm/issues/74630) [Bug]: CompressedTensorsWNA8O8Int._take_act_scale() breaks CUDA Graph pointer stability on reload_weights()
-- [RFC] 🆕 [#74552](https://github.com/vllm-project/vllm/issues/74552) [RFC]: Expert-wise MoE offloading on NVLink-C2C coherent systems (GH200 / GB200) with NUMA-placed expert tensors
+- [other] 🆕 [#74945](https://github.com/vllm-project/vllm/issues/74945) [ROCm][AMD] MiniMax-M3.1-Flash gfx950 / MI355X Performance Optimization (vLLM)
 
 ## Distributed / TP / PP / EP
 
-### vllm-project/vllm
+### sgl-project/sglang
 
-- [Bug] 🆕 [#74632](https://github.com/vllm-project/vllm/issues/74632) [Bug][XPU]: pipeline parallelism hangs during engine start-up in the default graphs mode
-
-## New Model Integration
+- [other] 🆕 [#58727](https://github.com/sgl-project/sglang/issues/58727) [Feature / Bug] Opt-in Rank-0 MoE Top-K Broadcast for TP Ranks (`SGLANG_TP_BROADCAST_TOPK`) to Prevent Mixed-Expert Shard Summation on Heterogeneous GPUs
 
 ### vllm-project/vllm
 
-- [RFC] 🆕 [#74604](https://github.com/vllm-project/vllm/issues/74604) [RFC]: Add Heterogeneous runner to vllm-ci
+- [Feature] 🆕 [#74917](https://github.com/vllm-project/vllm/issues/74917) [Feature]: Stream array-typed tool arguments element by element in the parser engine
+- [RFC] 🆕 [#74918](https://github.com/vllm-project/vllm/issues/74918) [RFC]: Opt-in SM90 MegaMoE across two NVLink domains over InfiniBand (EP16)
 
 ## Sampling / Speculative Decoding
 
+### sgl-project/sglang
+
+- [Bug] 🆕 [#58726](https://github.com/sgl-project/sglang/issues/58726) [Bug] GDN packed decode vs. Triton target-verify diverge under FP32 state due to BF16 `sigmoid(beta)` round-trip (conflicts between #38977 and #57285)
+
 ### vllm-project/vllm
 
-- [Bug] 🆕 [#74634](https://github.com/vllm-project/vllm/issues/74634) [Bug]: Qwen4Exp MTP drafter reads every checkpoint shard (target experts included) at load time
-- [Bug] 🆕 [#74562](https://github.com/vllm-project/vllm/issues/74562) [Bug]: FlexAttention hits the dynamo recompile limit on Gemma 3 (sliding-window + full layers)
-- [Bug] 🆕 [#74612](https://github.com/vllm-project/vllm/issues/74612) [Bug]: Mamba checkpoint missing from CPU cache after async MTP decode
-- [no-prefix] 🆕 ⚠no-prefix [#74618](https://github.com/vllm-project/vllm/issues/74618) Follow-up to #70767: structured output and BOS-sensitivity — regression and opt-in mitigation
+- [Bug] 🆕 [#74906](https://github.com/vllm-project/vllm/issues/74906) [Bug]: compile_sizes breaks batch invariance (VLLM_BATCH_INVARIANT=1) — static-shape graph vs dynamic-shape graph give different results
 
-## Performance / Memory / OOM
+## Serving / OpenAI API / Streaming
 
 ### sgl-project/sglang
 
-- [no-prefix] 🆕 ⚠no-prefix [#58440](https://github.com/sgl-project/sglang/issues/58440) DeepSeek-V4.1-Flash-1214: BOS-sensitive short-context collapse — regression and opt-in mitigation
+- [Bug] 🆕 [#58765](https://github.com/sgl-project/sglang/issues/58765) [Bug] [InferHunt] `FanOutCommunicator.queueing_call` lets late replies from a cancelled call complete the next queued control-plane RPC with stale results
+
+### vllm-project/vllm
+
+- [Bug] 🆕 [#74958](https://github.com/vllm-project/vllm/issues/74958) [Bug]: [InferHunt] `GigaChat3ToolParser.extract_tool_calls_streaming` leaks split `<|function_call|>` delimiter and tool JSON into `content` and silently drops `tool_calls`
 
 ## Build / Install / Platform
 
 ### vllm-project/vllm
 
-- [Bug] 🆕 [#74610](https://github.com/vllm-project/vllm/issues/74610) [Bug]: [CPU Backend] ARM auto binding assumes no SMT and shares reserved physical cores with workers
+- [Bug] 🆕 [#74938](https://github.com/vllm-project/vllm/issues/74938) [Bug]: kv cache assertion for Kimi-K3.1-Pro in v0.35.0
