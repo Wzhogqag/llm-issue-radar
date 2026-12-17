@@ -1,65 +1,39 @@
 # LLM Serving Issue Radar
 
-_Last run: 2026-12-16T13:22+00:00_
+_Last run: 2026-12-17T13:25+00:00_
 
-**12 issues** — sgl-project/sglang: 3, vllm-project/vllm: 9 — 🆕 **12 new** since last run
+**7 issues** — sgl-project/sglang: 1, vllm-project/vllm: 6 — 🆕 **7 new** since last run
 
 ## Contents
 
+- [Scheduler / Batching](#scheduler--batching) — 2
 - [KV Cache / Connector / PD Disagg](#kv-cache--connector--pd-disagg) — 3
-- [Quantization](#quantization) — 1
-- [Distributed / TP / PP / EP](#distributed--tp--pp--ep) — 3
-- [Sampling / Speculative Decoding](#sampling--speculative-decoding) — 2
-- [Serving / OpenAI API / Streaming](#serving--openai-api--streaming) — 2
-- [Build / Install / Platform](#build--install--platform) — 1
+- [New Model Integration](#new-model-integration) — 1
+- [Sampling / Speculative Decoding](#sampling--speculative-decoding) — 1
+
+## Scheduler / Batching
+
+### vllm-project/vllm
+
+- [Performance] 🆕 [#75232](https://github.com/vllm-project/vllm/issues/75232) [Performance]: [Hybrid Mamba/GDN] --prefix-match-unit causes 0% hit & 2.5x-3.1x TTFT regression on sibling shared-prefix prompts (even with prefix_cache_retention_interval=None)
+- [RFC] 🆕 [#75179](https://github.com/vllm-project/vllm/issues/75179) [RFC]: Hot reload for the multimodal Encoder and ECConnector in EPD serving
 
 ## KV Cache / Connector / PD Disagg
 
 ### vllm-project/vllm
 
-- [Bug] 🆕 [#74928](https://github.com/vllm-project/vllm/issues/74928) [Bug]: Hybrid and token-only ALL-pooling models enable prefix caching by default for 0 hits and waste KV/Mamba cache
-- [Feature] 🆕 [#74947](https://github.com/vllm-project/vllm/issues/74947) [Feature]: Process-checkpoint lifecycle endpoints for pooling engines
-- [Feature] 🆕 [#74930](https://github.com/vllm-project/vllm/issues/74930) [Feature]: Support per-GPU RDMA device_name mapping (JSON/dict/file) in MooncakeConnector and MooncakeStore
+- [Bug] 🆕 [#75269](https://github.com/vllm-project/vllm/issues/75269) [Bug]: Ling 3.0 KDA uses the wrong head_dim with the native transformers config
+- [no-prefix] 🆕 ⚠no-prefix [#75228](https://github.com/vllm-project/vllm/issues/75228) Bind the embedded Mooncake bootstrap server to the host it already advertises
+- [RFC] 🆕 [#75177](https://github.com/vllm-project/vllm/issues/75177) [RFC]: Hot reload for disaggregated prefill and decode (Phase 7 of #73184)
 
-## Quantization
-
-### vllm-project/vllm
-
-- [other] 🆕 [#74945](https://github.com/vllm-project/vllm/issues/74945) [ROCm][AMD] MiniMax-M3.1-Flash gfx950 / MI355X Performance Optimization (vLLM)
-
-## Distributed / TP / PP / EP
+## New Model Integration
 
 ### sgl-project/sglang
 
-- [other] 🆕 [#58727](https://github.com/sgl-project/sglang/issues/58727) [Feature / Bug] Opt-in Rank-0 MoE Top-K Broadcast for TP Ranks (`SGLANG_TP_BROADCAST_TOPK`) to Prevent Mixed-Expert Shard Summation on Heterogeneous GPUs
-
-### vllm-project/vllm
-
-- [Feature] 🆕 [#74917](https://github.com/vllm-project/vllm/issues/74917) [Feature]: Stream array-typed tool arguments element by element in the parser engine
-- [RFC] 🆕 [#74918](https://github.com/vllm-project/vllm/issues/74918) [RFC]: Opt-in SM90 MegaMoE across two NVLink domains over InfiniBand (EP16)
+- [Feature] 🆕 [#59117](https://github.com/sgl-project/sglang/issues/59117) [Feature] Support inline MP4 video input in Messages and Responses APIs
 
 ## Sampling / Speculative Decoding
 
-### sgl-project/sglang
-
-- [Bug] 🆕 [#58726](https://github.com/sgl-project/sglang/issues/58726) [Bug] GDN packed decode vs. Triton target-verify diverge under FP32 state due to BF16 `sigmoid(beta)` round-trip (conflicts between #38977 and #57285)
-
 ### vllm-project/vllm
 
-- [Bug] 🆕 [#74906](https://github.com/vllm-project/vllm/issues/74906) [Bug]: compile_sizes breaks batch invariance (VLLM_BATCH_INVARIANT=1) — static-shape graph vs dynamic-shape graph give different results
-
-## Serving / OpenAI API / Streaming
-
-### sgl-project/sglang
-
-- [Bug] 🆕 [#58765](https://github.com/sgl-project/sglang/issues/58765) [Bug] [InferHunt] `FanOutCommunicator.queueing_call` lets late replies from a cancelled call complete the next queued control-plane RPC with stale results
-
-### vllm-project/vllm
-
-- [Bug] 🆕 [#74958](https://github.com/vllm-project/vllm/issues/74958) [Bug]: [InferHunt] `GigaChat3ToolParser.extract_tool_calls_streaming` leaks split `<|function_call|>` delimiter and tool JSON into `content` and silently drops `tool_calls`
-
-## Build / Install / Platform
-
-### vllm-project/vllm
-
-- [Bug] 🆕 [#74938](https://github.com/vllm-project/vllm/issues/74938) [Bug]: kv cache assertion for Kimi-K3.1-Pro in v0.35.0
+- [Bug] 🆕 [#75260](https://github.com/vllm-project/vllm/issues/75260) [Bug][Multimodal] A repeated identical image can return wrong content when its image span still has to be prefilled (first request is always correct)
