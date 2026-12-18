@@ -1,39 +1,70 @@
 # LLM Serving Issue Radar
 
-_Last run: 2026-12-17T13:25+00:00_
+_Last run: 2026-12-18T13:23+00:00_
 
-**7 issues** — sgl-project/sglang: 1, vllm-project/vllm: 6 — 🆕 **7 new** since last run
+**11 issues** — sgl-project/sglang: 1, vllm-project/vllm: 10 — 🆕 **11 new** since last run
 
 ## Contents
 
-- [Scheduler / Batching](#scheduler--batching) — 2
-- [KV Cache / Connector / PD Disagg](#kv-cache--connector--pd-disagg) — 3
+- [Scheduler / Batching](#scheduler--batching) — 1
+- [Attention Backend](#attention-backend) — 1
+- [Quantization](#quantization) — 2
+- [Distributed / TP / PP / EP](#distributed--tp--pp--ep) — 2
 - [New Model Integration](#new-model-integration) — 1
-- [Sampling / Speculative Decoding](#sampling--speculative-decoding) — 1
+- [Sampling / Speculative Decoding](#sampling--speculative-decoding) — 2
+- [Serving / OpenAI API / Streaming](#serving--openai-api--streaming) — 1
+- [Build / Install / Platform](#build--install--platform) — 1
 
 ## Scheduler / Batching
 
 ### vllm-project/vllm
 
-- [Performance] 🆕 [#75232](https://github.com/vllm-project/vllm/issues/75232) [Performance]: [Hybrid Mamba/GDN] --prefix-match-unit causes 0% hit & 2.5x-3.1x TTFT regression on sibling shared-prefix prompts (even with prefix_cache_retention_interval=None)
-- [RFC] 🆕 [#75179](https://github.com/vllm-project/vllm/issues/75179) [RFC]: Hot reload for the multimodal Encoder and ECConnector in EPD serving
+- [Feature] 🆕 [#75501](https://github.com/vllm-project/vllm/issues/75501) [Feature]: P2P KV offload — report partial-prefix fetch results instead of failing the whole round
 
-## KV Cache / Connector / PD Disagg
+## Attention Backend
 
 ### vllm-project/vllm
 
-- [Bug] 🆕 [#75269](https://github.com/vllm-project/vllm/issues/75269) [Bug]: Ling 3.0 KDA uses the wrong head_dim with the native transformers config
-- [no-prefix] 🆕 ⚠no-prefix [#75228](https://github.com/vllm-project/vllm/issues/75228) Bind the embedded Mooncake bootstrap server to the host it already advertises
-- [RFC] 🆕 [#75177](https://github.com/vllm-project/vllm/issues/75177) [RFC]: Hot reload for disaggregated prefill and decode (Phase 7 of #73184)
+- [Bug] 🆕 [#75583](https://github.com/vllm-project/vllm/issues/75583) [Bug][XPU] `xpu_mla_sparse.py` computes `tl.exp2((-1.0e30) - (-1.0e30)) = 1.0` on all-masked `-1` chunks, leaking `e_sum = BLOCK_N` instead of `0.0`
 
-## New Model Integration
+## Quantization
+
+### vllm-project/vllm
+
+- [RFC] 🆕 [#75542](https://github.com/vllm-project/vllm/issues/75542) [RFC]: Unifying Cross-Machine Snapshot and Model Share for Near-Instant Scale-Out
+- [RFC] 🆕 [#75539](https://github.com/vllm-project/vllm/issues/75539) [RFC]: Standardize offline test config/layer factories to break the SimpleNamespace "whack-a-mole" loop
+
+## Distributed / TP / PP / EP
 
 ### sgl-project/sglang
 
-- [Feature] 🆕 [#59117](https://github.com/sgl-project/sglang/issues/59117) [Feature] Support inline MP4 video input in Messages and Responses APIs
+- [RFC] 🆕 [#59387](https://github.com/sgl-project/sglang/issues/59387) [RFC] Add HostShmAllreduce fallback for non-XGMI / non-P2P PCIe multi-GPU (RDNA3/RDNA4 gfx1100/gfx1201 & consumer CUDA)
+
+### vllm-project/vllm
+
+- [RFC] 🆕 [#75570](https://github.com/vllm-project/vllm/issues/75570) [RFC]: Add HostShmAllreduce as a small-message fallback backend for non-P2P / non-XGMI PCIe multi-GPU setups
+
+## New Model Integration
+
+### vllm-project/vllm
+
+- [Bug] 🆕 [#75496](https://github.com/vllm-project/vllm/issues/75496) [Bug]: RotaryEmbedding.forward_native dispatches CPU tensors to a CUDA-only RoPE kernel
 
 ## Sampling / Speculative Decoding
 
 ### vllm-project/vllm
 
-- [Bug] 🆕 [#75260](https://github.com/vllm-project/vllm/issues/75260) [Bug][Multimodal] A repeated identical image can return wrong content when its image span still has to be prefilled (first request is always correct)
+- [Bug] 🆕 [#75593](https://github.com/vllm-project/vllm/issues/75593) [Bug][Spec Decode]: Synthetic rejection sampling emits token id 0 when top-p leaves only the draft token
+- [RFC] 🆕 [#75571](https://github.com/vllm-project/vllm/issues/75571) [RFC]: Support DSpruce Shortlist-Restricted Serial Correction for Parallel Block Speculative Decoding
+
+## Serving / OpenAI API / Streaming
+
+### vllm-project/vllm
+
+- [Bug] 🆕 [#75510](https://github.com/vllm-project/vllm/issues/75510) [Bug]: Non-streaming Responses with ParsableContext crash on empty output and report partial errors as completed
+
+## Build / Install / Platform
+
+### vllm-project/vllm
+
+- [Bug] 🆕 [#75511](https://github.com/vllm-project/vllm/issues/75511) [Bug]: Whisper verbose_json overestimates segment avg_logprob by counting the opening timestamp
