@@ -1,110 +1,100 @@
-# Weekly Trends — 2026-12-13
+# Weekly Trends — 2026-12-20
 
-Window: 2026-12-07 → 2026-12-13 (7 snapshots)
+Window: 2026-12-14 → 2026-12-20 (7 snapshots)
 
-**Totals:** 15 → 27  (27 appeared, 15 vanished)
+**Totals:** 19 → 10  (10 appeared, 19 vanished)
 
 ## Movement by category
 
 | Category | Start | End | Δ | Appeared | Vanished |
 |---|---:|---:|---:|---:|---:|
-| Attention Backend | 2 | 1 | -1 | 1 | 2 |
-| Distributed / TP / PP / EP | 3 | 3 | 0 | 3 | 3 |
-| KV Cache / Connector / PD Disagg | 2 | 0 | -2 | 0 | 2 |
+| Attention Backend | 0 | 1 | +1 | 1 | 0 |
+| Build / Install / Platform | 3 | 0 | -3 | 0 | 3 |
+| Distributed / TP / PP / EP | 1 | 3 | +2 | 3 | 1 |
+| KV Cache / Connector / PD Disagg | 3 | 2 | -1 | 2 | 3 |
 | New Model Integration | 1 | 0 | -1 | 0 | 1 |
-| Performance / Memory / OOM | 0 | 1 | +1 | 1 | 0 |
-| Quantization | 3 | 3 | 0 | 3 | 3 |
-| Sampling / Speculative Decoding | 2 | 4 | +2 | 4 | 2 |
-| Scheduler / Batching | 1 | 0 | -1 | 0 | 1 |
-| Serving / OpenAI API / Streaming | 0 | 15 | +15 | 15 | 0 |
-| Uncategorized | 1 | 0 | -1 | 0 | 1 |
+| Performance / Memory / OOM | 1 | 0 | -1 | 0 | 1 |
+| Quantization | 3 | 1 | -2 | 1 | 3 |
+| Sampling / Speculative Decoding | 1 | 1 | 0 | 1 | 1 |
+| Scheduler / Batching | 3 | 2 | -1 | 2 | 3 |
+| Serving / OpenAI API / Streaming | 3 | 0 | -3 | 0 | 3 |
 
 ## Appeared this week
 
 ### Attention Backend
 
-- [Bug] [vllm-project/vllm#74004](https://github.com/vllm-project/vllm/issues/74004) [Bug]: indexer_k_quant_and_cache ignores k.stride(0), performs unaligned float2 loads, and bounds tokens by k.size(0) instead of slot_mapping.size(0)
+- [Bug] [vllm-project/vllm#75912](https://github.com/vllm-project/vllm/issues/75912) [Bug]: DFlash2 draft pass hits CUDA illegal memory access in startup warmup at the 512-request max_num_active_seqs cap (Muse-Glimmer-1.5 + #75696)
 
 ### Distributed / TP / PP / EP
 
-- [Bug] [sgl-project/sglang#57607](https://github.com/sgl-project/sglang/issues/57607) [Bug] [InferHunt] MinimaxM2Detector converts non-null tool arguments to null for nullable schemas
-- [Bug] [sgl-project/sglang#57699](https://github.com/sgl-project/sglang/issues/57699) [Bug] row_parallel_weight_loader silently drops rows beyond tp_size × shard size
-- [Bug] [vllm-project/vllm#73958](https://github.com/vllm-project/vllm/issues/73958) [Bug]: [InferHunt] Jina ranking incorrectly splits a scalar string into document and query characters
+- [Bug] [sgl-project/sglang#59908](https://github.com/sgl-project/sglang/issues/59908) [Bug] RotaryEmbedding crashes with RuntimeError or SIGFPE (0/0 integer division) on idle DP-Attention ranks under DpPaddingMode.SUM_LEN
+- [Performance] [vllm-project/vllm#75976](https://github.com/vllm-project/vllm/issues/75976) [Performance]: Group mixed-dimension Matryoshka embeddings by width for L2 normalization
+- [Bug] [vllm-project/vllm#75984](https://github.com/vllm-project/vllm/issues/75984) [Bug]: MuseGlimmer declares no embedding_fields, so an EPD encoder/consumer pair rejects every image with 400
 
-### Performance / Memory / OOM
+### KV Cache / Connector / PD Disagg
 
-- [Performance] [vllm-project/vllm#73942](https://github.com/vllm-project/vllm/issues/73942) [Performance]: Transcription audio decoding is ~26x slower since `auto` prefers torchcodec, capping STT request rate
+- [Bug] [vllm-project/vllm#75894](https://github.com/vllm-project/vllm/issues/75894) [Bug]: DFlash-2 speculative decoding disables sliding-window KV eviction for Muse Glimmer 1.5 — KV capacity drops 14.2x -> ~2x at 1M context
+- [Bug] [vllm-project/vllm#75969](https://github.com/vllm-project/vllm/issues/75969) [Bug]: NixlConnector P/D: blocking genNotif against dead remote agents stalls the KV transfer worker ~60s per call → EngineCore fatal (collective RPC deadline) → full DP-unit teardown
 
 ### Quantization
 
-- [Bug] [sgl-project/sglang#57605](https://github.com/sgl-project/sglang/issues/57605) [Bug] MXFP8 KV-cache and quantization Triton kernels suffer from non-pow2 `D` compile crash, negative-slot OOB writes, `int32` offset overflow (`>= 2^31`), and wide/empty grid failures
-- [Bug] [sgl-project/sglang#57694](https://github.com/sgl-project/sglang/issues/57694) [Bug] HiCache D2H backup races row reuse: backup content can be silently torn (deterministic reproducer + production-config window measurements)
-- [Bug] [vllm-project/vllm#73929](https://github.com/vllm-project/vllm/issues/73929) [Bug]: `--decode-context-parallel-size 2` with online `--quantization fp8` crashes at start-up: `SymmetricMemory does not support device type meta` (MLA DCP query-gather workspace on the meta device)
+- [Performance] [vllm-project/vllm#75952](https://github.com/vllm-project/vllm/issues/75952) [Performance]: Validate UltraQuant strided KV writes across GPUs and serving workloads
 
 ### Sampling / Speculative Decoding
 
-- [Bug] [sgl-project/sglang#57599](https://github.com/sgl-project/sglang/issues/57599) [Bug] speculative/cache_locs: int32 offset overflows (CUDA IMA on >2^31 tables), topk>128 truncation, strided view bug, empty-batch crash, and Triton 3.3.0 compile error
-- [no-prefix] [sgl-project/sglang#57602](https://github.com/sgl-project/sglang/issues/57602) Frontend `select` again scores choices with prompt tokens (#1257 recurred): greedy raises, default method can mis-pick or raise
-- [Bug] [sgl-project/sglang#57641](https://github.com/sgl-project/sglang/issues/57641) [Bug] `--enable-lora-overlap-loading`: a `--pp-size 2` server exits and a `--tp-size 2` server hangs
-- [Bug] [vllm-project/vllm#74002](https://github.com/vllm-project/vllm/issues/74002) [Bug]: compute_token_logprobs assumes unit inner stride on logits and token_ids, silently returning wrong logprobs on strided views
+- [Bug] [vllm-project/vllm#75935](https://github.com/vllm-project/vllm/issues/75935) [Bug][Perf][V1] Dynamic speculative decoding does not resize or reclaim MambaManager speculative blocks when enable_prefix_caching=False
 
-### Serving / OpenAI API / Streaming
+### Scheduler / Batching
 
-- [Bug] [sgl-project/sglang#57606](https://github.com/sgl-project/sglang/issues/57606) [Bug] [InferHunt] Harmony parser drops tool calls when JSON arguments contain an unmatched literal `<|`
-- [Bug] [sgl-project/sglang#57608](https://github.com/sgl-project/sglang/issues/57608) [Bug] [InferHunt] Responses API structured output raises AttributeError when Muse passes a ResponseFormat instance to chat validation
-- [Bug] [sgl-project/sglang#57609](https://github.com/sgl-project/sglang/issues/57609) [Bug] [InferHunt] Harmony streaming emits analysis-channel tool arguments as reasoning before the call terminator
-- [Bug] [sgl-project/sglang#57610](https://github.com/sgl-project/sglang/issues/57610) [Bug] [InferHunt] MiniMax M3 streaming parser corrupts nested tool arguments with repeated tag names
-- [Bug] [sgl-project/sglang#57611](https://github.com/sgl-project/sglang/issues/57611) [Bug] [InferHunt] Cohere Command 4 non-streaming parser silently drops subsequent action blocks
-- [Bug] [sgl-project/sglang#57613](https://github.com/sgl-project/sglang/issues/57613) [Bug] [InferHunt] MiniMax M3 streaming converts JSON null to a string for nullable string parameters
-- [Bug] [sgl-project/sglang#57614](https://github.com/sgl-project/sglang/issues/57614) [Bug] [InferHunt] ResponseParser prematurely commits shorter overlapping delimiters across streaming chunks
-- [Bug] [sgl-project/sglang#57615](https://github.com/sgl-project/sglang/issues/57615) [Bug] [InferHunt] Automatic parser detection fails on dictionary-valued Hugging Face chat templates
-- [Feature] [sgl-project/sglang#57695](https://github.com/sgl-project/sglang/issues/57695) [Feature] decisions: Fold single-token case and leading-space variants for yes_no scoring (fixes Qwen4 / multimodal Qwen3.8 label_mass collapse)
-- [Bug] [vllm-project/vllm#73940](https://github.com/vllm-project/vllm/issues/73940) [Bug]: Non-streaming `/v1/chat/completions/derender` rejects a `/inference/v1/generate` answer aborted before its first token (HTTP 400 "choice 0 has empty or null token_ids")
-- [Bug] [vllm-project/vllm#73947](https://github.com/vllm-project/vllm/issues/73947) [Bug]: gRPC server and run-batch log hf_token and api_key in plain text
-- [Bug] [vllm-project/vllm#73949](https://github.com/vllm-project/vllm/issues/73949) [Bug]: bench serve drops streaming latency percentiles with --skip-tokenizer-init
-- [Bug] [vllm-project/vllm#73955](https://github.com/vllm-project/vllm/issues/73955) [Bug]: [InferHunt] Hermes streaming parser mistakes a nested argument named `name` for the tool name
-- [Bug] [vllm-project/vllm#73956](https://github.com/vllm-project/vllm/issues/73956) [Bug]: [InferHunt] Llama 4 non-streaming Pythonic parser rejects tool names and first keyword arguments beginning with `_`
-- [Bug] [vllm-project/vllm#73957](https://github.com/vllm-project/vllm/issues/73957) [Bug]: [InferHunt] Beam parser raises AttributeError for named custom tools in the Responses API
+- [no-prefix] [sgl-project/sglang#59884](https://github.com/sgl-project/sglang/issues/59884) Scheduler: a sibling refused with NO_TOKEN stays latched out after its leader publishes the shared prefix
+- [RFC] [vllm-project/vllm#75953](https://github.com/vllm-project/vllm/issues/75953) [RFC] Extend KVConnector for external KV memory backing
 
 ## Vanished this week
 
 _Likely closed, PR merged, or dropped from top 100 by activity — worth spot-checking._
 
-### Attention Backend
+### Build / Install / Platform
 
-- [RFC] [sgl-project/sglang#55951](https://github.com/sgl-project/sglang/issues/55951) [RFC] Resident Block-Sparse Split-KV Attention for Hopper dLLM Block Extend
-- [RFC] [vllm-project/vllm#72415](https://github.com/vllm-project/vllm/issues/72415) [RFC] Resident Paged Block-Sparse FA4 Dispatch for DiffusionGemma on Hopper
+- [RFC] [vllm-project/vllm#74188](https://github.com/vllm-project/vllm/issues/74188) [RFC]: Restore Triton top-k/top-p filtering on XPU after #66792
+- [Bug] [vllm-project/vllm#74261](https://github.com/vllm-project/vllm/issues/74261) [Bug]: Rust frontend: `vllm-rs render` memory grows with the number of multimodal requests it prepares at once, and nothing bounds it
+- [Bug] [vllm-project/vllm#74271](https://github.com/vllm-project/vllm/issues/74271) [Bug][ROCm]: `import vllm` makes triton-rocm's libtriton segfault when it loads afterwards
 
 ### Distributed / TP / PP / EP
 
-- [RFC] [vllm-project/vllm#72416](https://github.com/vllm-project/vllm/issues/72416) [RFC]: Inference re-transmit for sharded weight transfer: a worker pulls from a worker
-- [other] [vllm-project/vllm#72417](https://github.com/vllm-project/vllm/issues/72417) [Chore]: Burn down the ty baseline
-- [RFC] [vllm-project/vllm#72471](https://github.com/vllm-project/vllm/issues/72471) [RFC]: Direct GPU-to-GPU writes for Radeon RDNA4
+- [Bug] [vllm-project/vllm#74192](https://github.com/vllm-project/vllm/issues/74192) [Bug]: Default `opencv` video decoder reads browser-recorded WebM at a wrong frame rate and samples too few frames
 
 ### KV Cache / Connector / PD Disagg
 
-- [Feature] [sgl-project/sglang#55922](https://github.com/sgl-project/sglang/issues/55922) [Feature] [RFC] Add an optional MFlashKV backend to the SGLang Unified Cache Linker
-- [RFC] [vllm-project/vllm#72414](https://github.com/vllm-project/vllm/issues/72414) [RFC]: NixlConnector — bound prefiller KV pinning so one backed-up decoder cannot stall a shared prefiller
+- [RFC] [vllm-project/vllm#74195](https://github.com/vllm-project/vllm/issues/74195) [RFC]: Unify MooncakeConnector startup configuration and report effective settings
+- [RFC] [vllm-project/vllm#74238](https://github.com/vllm-project/vllm/issues/74238) [RFC]: [KV Connector] Align newly allocated decode KV blocks with prefill runs for NIXL pulls
+- [RFC] [vllm-project/vllm#74253](https://github.com/vllm-project/vllm/issues/74253) [RFC] Decouple ReplaySSM rings from paged KV cache and support P/D disaggregation for GDN and Mamba2
 
 ### New Model Integration
 
-- [Feature] [sgl-project/sglang#55925](https://github.com/sgl-project/sglang/issues/55925) [Feature] Evaluate MFlashKV integration for SSD-backed KV caching
+- [Feature] [vllm-project/vllm#74250](https://github.com/vllm-project/vllm/issues/74250) [Feature]: Support inline compaction_trigger input items for Codex remote compaction v2
+
+### Performance / Memory / OOM
+
+- [no-prefix] [vllm-project/vllm#74189](https://github.com/vllm-project/vllm/issues/74189) Feature request: opt-in early pre-compile of the Triton driver stub at engine startup (avoids gcc OOM/segfault on low-memory machines)
 
 ### Quantization
 
-- [no-prefix] [sgl-project/sglang#55996](https://github.com/sgl-project/sglang/issues/55996) NPU Model Coverage & Automated Validation
-- [Bug] [vllm-project/vllm#72398](https://github.com/vllm-project/vllm/issues/72398) [Bug][Batch Invariance] Muse Spark Open is not batch-invariant under VLLM_BATCH_INVARIANT=1
-- [Bug] [vllm-project/vllm#72477](https://github.com/vllm-project/vllm/issues/72477) [Bug]: _quantize_pad_fp8_kernel overflows int32 token-stride offsets (s * stride_xs and s * stride_ys)
+- [other] [sgl-project/sglang#58049](https://github.com/sgl-project/sglang/issues/58049) [NPU] Follow-up: align FP8 SwiGLU clamp-before-SiLU and move npu_clipped_swiglu into sgl-kernel-npu
+- [Bug] [vllm-project/vllm#74211](https://github.com/vllm-project/vllm/issues/74211) [Bug]: https://github.com/vllm-project/vllm/issues/new?template=bug.yml
+- [Bug] [vllm-project/vllm#74215](https://github.com/vllm-project/vllm/issues/74215) [Bug]: torch.ops._C.gptq_shuffle: SIGFPE (exit 136) when bit == 0 — unguarded host division at q_gemm.cu:1491
 
 ### Sampling / Speculative Decoding
 
-- [RFC] [vllm-project/vllm#72387](https://github.com/vllm-project/vllm/issues/72387) [RFC]: Support `thinking_temperature` for separate thinking and answer sampling
-- [Bug] [vllm-project/vllm#72390](https://github.com/vllm-project/vllm/issues/72390) [Bug]: Startup hangs in FlashInfer attention warmup with TP>1 + PP>1 + speculative decoding
+- [Bug] [vllm-project/vllm#74200](https://github.com/vllm-project/vllm/issues/74200) [Bug]: DynamicVideoBackend silently samples a single frame when the source fps is 0 but duration is known
 
 ### Scheduler / Batching
 
-- [RFC] [sgl-project/sglang#55997](https://github.com/sgl-project/sglang/issues/55997) [RFC] Expert-Aware Decode Batching for Paged Experts
+- [other] [sgl-project/sglang#58029](https://github.com/sgl-project/sglang/issues/58029) [CI] 5090-sm2 and 5090-sm5 hosts: nvidia-smi hangs in Install dependencies, every job times out after 20 min
+- [RFC] [vllm-project/vllm#74197](https://github.com/vllm-project/vllm/issues/74197) [RFC]: Per-Iteration Prefill & Decode Scheduler Telemetry (--scheduler-iteration-telemetry)
+- [Bug] [vllm-project/vllm#74260](https://github.com/vllm-project/vllm/issues/74260) [Bug]: GLM-5.3-Flash: the engine's per-item video budget disagrees with vllm-rs (scoped kwargs ignored, some frame counts exceed it)
 
-### Uncategorized
+### Serving / OpenAI API / Streaming
 
-- [Feature] [sgl-project/sglang#55958](https://github.com/sgl-project/sglang/issues/55958) [Feature] Keenable as an opt-in SGLANG_WEB_SEARCH_PROVIDER for built-in web search
+- [RFC] [sgl-project/sglang#57998](https://github.com/sgl-project/sglang/issues/57998) [RFC] EPD: Let Prefill provide the final multimodal prompt layout to Decode
+- [Bug] [vllm-project/vllm#74196](https://github.com/vllm-project/vllm/issues/74196) [Bug]: Responses store is per API server process: with `--data-parallel-size > 1` or `--api-server-count > 1`, stored responses return 404 at random
+- [Bug] [vllm-project/vllm#74293](https://github.com/vllm-project/vllm/issues/74293) [Bug]: MRV2 uses pinned host pointers directly for prompt embeddings on platforms with distinct UVA addresses
