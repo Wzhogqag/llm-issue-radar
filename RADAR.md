@@ -1,57 +1,69 @@
 # LLM Serving Issue Radar
 
-_Last run: 2026-12-23T13:23+00:00_
+_Last run: 2026-12-24T13:22+00:00_
 
-**10 issues** — sgl-project/sglang: 4, vllm-project/vllm: 6 — 🆕 **10 new** since last run
+**13 issues** — sgl-project/sglang: 6, vllm-project/vllm: 7 — 🆕 **13 new** since last run
 
 ## Contents
 
-- [Scheduler / Batching](#scheduler--batching) — 1
-- [Attention Backend](#attention-backend) — 2
-- [Quantization](#quantization) — 4
-- [Serving / OpenAI API / Streaming](#serving--openai-api--streaming) — 1
-- [Build / Install / Platform](#build--install--platform) — 1
-- [Uncategorized](#uncategorized) — 1
+- [Scheduler / Batching](#scheduler--batching) — 3
+- [Quantization](#quantization) — 3
+- [Distributed / TP / PP / EP](#distributed--tp--pp--ep) — 2
+- [New Model Integration](#new-model-integration) — 1
+- [Sampling / Speculative Decoding](#sampling--speculative-decoding) — 1
+- [Serving / OpenAI API / Streaming](#serving--openai-api--streaming) — 3
 
 ## Scheduler / Batching
 
-### vllm-project/vllm
+### sgl-project/sglang
 
-- [RFC] 🆕 [#77119](https://github.com/vllm-project/vllm/issues/77119) [RFC]: CUDA graph lifecycle in Model Runner V2
-
-## Attention Backend
+- [Bug] 🆕 [#61254](https://github.com/sgl-project/sglang/issues/61254) [Bug] mask_topk_ids: negative num_token_non_padded is cast to uint32 and silently disables the padding mask
 
 ### vllm-project/vllm
 
-- [Bug] 🆕 [#77132](https://github.com/vllm-project/vllm/issues/77132) [Bug]: GLM-5.3 (deepseek_v32 module) with PCP=2: first (cold) launch with FlashInfer autotune produces garbage output
-- [Feature] 🆕 [#77170](https://github.com/vllm-project/vllm/issues/77170) [Feature]: GDN-2 (Gated DeltaNet-2) linear-attention layer
+- [Bug] 🆕 [#77436](https://github.com/vllm-project/vllm/issues/77436) [Bug]: prefill_capacity_bound latches True at max_num_seqs limit, permanently disabling --prefill-schedule-interval and causing 3.45x throughput collapse
+- [RFC] 🆕 [#77439](https://github.com/vllm-project/vllm/issues/77439) [RFC]: Hybrid models re-encode the whole video for every follow-up question; keep the encoder output tail instead
 
 ## Quantization
 
 ### sgl-project/sglang
 
-- [RFC] 🆕 [#60835](https://github.com/sgl-project/sglang/issues/60835) [RFC] [Simulator] Preserve native SGLang CLI execution intent for CPU simulation and predictor consumption
-- [no-prefix] 🆕 ⚠no-prefix [#60934](https://github.com/sgl-project/sglang/issues/60934) Qwen4 BF16 TP8 + DFlash2 hangs in GDN/FLA extend on Hygon BW (DTK 26.04.1, sglang 0.5.23+hcu.dtk26041)
+- [Bug] 🆕 [#61255](https://github.com/sgl-project/sglang/issues/61255) [Bug] fused_k_indexer_norm_rope_store: out-of-range out_cache_loc writes a full page past the cache
+- [other] 🆕 [#61212](https://github.com/sgl-project/sglang/issues/61212) [Tracking] GLM-5.4 MXFP4-FP8 on 8× H20: validated fixes and launch configuration
 
 ### vllm-project/vllm
 
-- [Bug] 🆕 [#77140](https://github.com/vllm-project/vllm/issues/77140) [Bug]: DeepSeek-V4.1-Flash on 8x RTX 6000D (SM120): silent engine hang — all GPUs spinning at 100% util / ~97W, no Xid; persists across v0.34 -> v0.35 and FlashInfer 0.7.3 -> 0.7.6
-- [other] 🆕 [#77141](https://github.com/vllm-project/vllm/issues/77141) [ROCm][AMD] MiniMax-M3.1-Flash gfx950 / MI355X Performance Optimization (vLLM)
+- [Bug] 🆕 [#77527](https://github.com/vllm-project/vllm/issues/77527) [Bug]: BitsAndBytes MoE with TP>1 + expert parallel fails to load: expert weights sharded by global TP
+
+## Distributed / TP / PP / EP
+
+### sgl-project/sglang
+
+- [Feature] 🆕 [#61269](https://github.com/sgl-project/sglang/issues/61269) [Feature] Expose model role alongside the active ForwardBatch for debugging
+
+### vllm-project/vllm
+
+- [Bug] 🆕 [#77531](https://github.com/vllm-project/vllm/issues/77531) [Bug]: Direct symmetric-memory DCP kernels `trap` after 1e8 spins; both our cold starts hit `direct DCP A2A timeout`
+
+## New Model Integration
+
+### vllm-project/vllm
+
+- [RFC] 🆕 [#77437](https://github.com/vllm-project/vllm/issues/77437) [RFC]: auto mode for the Rust client in vllm bench serve
+
+## Sampling / Speculative Decoding
+
+### vllm-project/vllm
+
+- [Feature] 🆕 [#77540](https://github.com/vllm-project/vllm/issues/77540) [Feature]: Expose per-dispatch batch metadata to optional worker-side observers in GPU Model Runner V2
 
 ## Serving / OpenAI API / Streaming
 
+### sgl-project/sglang
+
+- [Bug] 🆕 [#61262](https://github.com/sgl-project/sglang/issues/61262) [Bug] [CPU] fused_linear_sigmoid_mul silently mis-reads a strided post_mul_mat
+- [Bug] 🆕 [#61256](https://github.com/sgl-project/sglang/issues/61256) [Bug] fused_q_indexer_rope_first_quant: out-of-range positions read past cos_sin_cache
+
 ### vllm-project/vllm
 
-- [Feature] 🆕 [#77135](https://github.com/vllm-project/vllm/issues/77135) [Feature][Parser]: Opt-in strict token-ID mode for Qwen3Parser (removing bare <function= fallback in CONTENT, matching Qwen4Parser)
-
-## Build / Install / Platform
-
-### sgl-project/sglang
-
-- [Bug] 🆕 [#60935](https://github.com/sgl-project/sglang/issues/60935) [Bug] HiCache HF3FS: a read can return another key's page as a hit if the page is evicted and reused before the read
-
-## Uncategorized
-
-### sgl-project/sglang
-
-- [no-prefix] 🆕 ⚠no-prefix [#60941](https://github.com/sgl-project/sglang/issues/60941) Cannot join SGL slack Channel
+- [Bug] 🆕 [#77435](https://github.com/vllm-project/vllm/issues/77435) [Bug]: Rust frontend ignores string length bounds in Kimi K3 XTML tool arguments
