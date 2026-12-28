@@ -9,7 +9,7 @@
 
 # Tracking
 
-_4 issues tracked. Refreshed 2026-12-27 13:22 UTC._
+_4 issues tracked. Refreshed 2026-12-28 13:24 UTC._
 
 ## sgl-project/sglang#31424  [Perf] Speed up HiCache host buffer allocation: use `MAP_PRIVATE` + `madvise` instead of `MAP_SHARED | MAP_POPULATE`
 
@@ -46,6 +46,7 @@ _4 issues tracked. Refreshed 2026-12-27 13:22 UTC._
 - 2026-11-28 08:21 💬 commented by @stationeros — I’d like to try this on a workload with long shared prefixes and a tight KV cache. I’d compare it wi
 - 2026-12-15 17:27 🔗 cross-referenced by @baichui2 — PR [https://github.com/vllm-project/vllm/pull/74694](https://github.com/vllm-project/vllm/pull/74694) (open)
 - 2026-12-15 17:27 💬 commented by @baichui2 — Opened #74694 with a minimal opt-in implementation for this RFC (`--waiting-queue-eviction-protect-w
+- 2026-12-27 14:05 💬 commented by @ptimizeroracle — measured the implementation of this rfc (#74694) under overload on an a40, rows here: https://github
 - ⏳ **still open**
 
 ## vllm-project/vllm#48504  [RFC]: GDS support for filesystem KV-cache offloading
