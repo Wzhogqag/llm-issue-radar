@@ -1,44 +1,49 @@
 # LLM Serving Issue Radar
 
-_Last run: 2026-12-28T13:24+00:00_
+_Last run: 2026-12-29T13:23+00:00_
 
-**6 issues** — vllm-project/vllm: 6 — 🆕 **6 new** since last run
+**8 issues** — sgl-project/sglang: 2, vllm-project/vllm: 6 — 🆕 **8 new** since last run
 
 ## Contents
 
-- [Attention Backend](#attention-backend) — 1
+- [Scheduler / Batching](#scheduler--batching) — 1
+- [KV Cache / Connector / PD Disagg](#kv-cache--connector--pd-disagg) — 2
 - [Quantization](#quantization) — 1
-- [Distributed / TP / PP / EP](#distributed--tp--pp--ep) — 2
-- [Build / Install / Platform](#build--install--platform) — 1
-- [Uncategorized](#uncategorized) — 1
+- [Distributed / TP / PP / EP](#distributed--tp--pp--ep) — 3
+- [Serving / OpenAI API / Streaming](#serving--openai-api--streaming) — 1
 
-## Attention Backend
+## Scheduler / Batching
 
 ### vllm-project/vllm
 
-- [RFC] 🆕 [#78457](https://github.com/vllm-project/vllm/issues/78457) [RFC]: Allocate ReplaySSM rings per request from the shared KV cache pool
+- [RFC] 🆕 [#78748](https://github.com/vllm-project/vllm/issues/78748) [RFC]: Cache-aware UniBoost for V1 prefill admission with optional adaptive gamma
+
+## KV Cache / Connector / PD Disagg
+
+### sgl-project/sglang
+
+- [Feature] 🆕 [#62859](https://github.com/sgl-project/sglang/issues/62859) [Feature] Request checkpointing and live migration
+
+### vllm-project/vllm
+
+- [Bug] 🆕 [#78714](https://github.com/vllm-project/vllm/issues/78714) [Bug]: NixlBaseConnectorWorker.shutdown() calls executor.shutdown(wait=False) before deregister_memory(), racing with in-flight _nixl_handshake threads
 
 ## Quantization
 
 ### vllm-project/vllm
 
-- [Bug] 🆕 [#78483](https://github.com/vllm-project/vllm/issues/78483) [Bug][Kernel]: Dynamic per-tensor FP8 reduction (absmax_reduction_flat / segmented_max_reduction_strided) omits min_scaling_factor floor
+- [Bug] 🆕 [#78776](https://github.com/vllm-project/vllm/issues/78776) [Bug]: [Weight Loader] NemotronH_Nano_VL_V2.load_weights discards submodule loaded_params and returns None, bypassing DefaultModelLoader missing-weight checks
 
 ## Distributed / TP / PP / EP
 
 ### vllm-project/vllm
 
-- [Bug] 🆕 [#78486](https://github.com/vllm-project/vllm/issues/78486) [Bug]: Mooncake EP reports healthy after DP4 → DP3 scale-down, then hits a CUDA illegal memory access on vLLM 0.36.0
-- [Bug] 🆕 [#78468](https://github.com/vllm-project/vllm/issues/78468) [Bug]: `_selective_scan_update_kernel` in `mamba_ssm.py` casts `state_batch_idx` to `int64` in the indexed branch but leaves `pid_b` as `int32` in the `else` branch
+- [Bug] 🆕 [#78775](https://github.com/vllm-project/vllm/issues/78775) [Bug]: Mistral 5 indexer heads are not padded when VLLM_USE_DEEP_GEMM=0, but scoring still uses DeepGEMM
+- [Bug] 🆕 [#78769](https://github.com/vllm-project/vllm/issues/78769) [Bug]: Molmo2 ImagePoolingAttention crashes on first forward when tensor parallel size > num_key_value_heads
+- [Feature] 🆕 [#78689](https://github.com/vllm-project/vllm/issues/78689) [Feature]: [EPD] Skip downloading language-only Hub shards for --mm-encoder-only
 
-## Build / Install / Platform
+## Serving / OpenAI API / Streaming
 
-### vllm-project/vllm
+### sgl-project/sglang
 
-- [Bug] 🆕 [#78401](https://github.com/vllm-project/vllm/issues/78401) [Bug]: GLM-5.4 NVFP4 on 4x NVIDIA B200 (TP4): stray tokens and runaway loops in output, script linked
-
-## Uncategorized
-
-### vllm-project/vllm
-
-- [Bug] 🆕 [#78469](https://github.com/vllm-project/vllm/issues/78469) [Bug]: `--enable-lora` with `--offload-group-size` crashes at startup: illegal memory access in `_lora_expand`
+- [Bug] 🆕 [#62870](https://github.com/sgl-project/sglang/issues/62870) [Bug] [OpenAI] DecisionRequest.questions has no upper length bound, allowing request amplification on /v1/decisions
