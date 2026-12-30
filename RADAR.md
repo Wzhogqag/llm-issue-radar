@@ -1,49 +1,43 @@
 # LLM Serving Issue Radar
 
-_Last run: 2026-12-29T13:23+00:00_
+_Last run: 2026-12-30T13:23+00:00_
 
-**8 issues** — sgl-project/sglang: 2, vllm-project/vllm: 6 — 🆕 **8 new** since last run
+**5 issues** — sgl-project/sglang: 3, vllm-project/vllm: 2 — 🆕 **5 new** since last run
 
 ## Contents
 
 - [Scheduler / Batching](#scheduler--batching) — 1
-- [KV Cache / Connector / PD Disagg](#kv-cache--connector--pd-disagg) — 2
-- [Quantization](#quantization) — 1
-- [Distributed / TP / PP / EP](#distributed--tp--pp--ep) — 3
-- [Serving / OpenAI API / Streaming](#serving--openai-api--streaming) — 1
+- [KV Cache / Connector / PD Disagg](#kv-cache--connector--pd-disagg) — 1
+- [Distributed / TP / PP / EP](#distributed--tp--pp--ep) — 1
+- [New Model Integration](#new-model-integration) — 1
+- [Build / Install / Platform](#build--install--platform) — 1
 
 ## Scheduler / Batching
 
-### vllm-project/vllm
+### sgl-project/sglang
 
-- [RFC] 🆕 [#78748](https://github.com/vllm-project/vllm/issues/78748) [RFC]: Cache-aware UniBoost for V1 prefill admission with optional adaptive gamma
+- [other] 🆕 [#63213](https://github.com/sgl-project/sglang/issues/63213) [CI] [NPU] The NPU nightly on main has failed every night since 2026-12-08 (22/22 runs); the GLM-5.3 32P PCP GPQA case is SIGKILLed on the prefill node
 
 ## KV Cache / Connector / PD Disagg
 
 ### sgl-project/sglang
 
-- [Feature] 🆕 [#62859](https://github.com/sgl-project/sglang/issues/62859) [Feature] Request checkpointing and live migration
-
-### vllm-project/vllm
-
-- [Bug] 🆕 [#78714](https://github.com/vllm-project/vllm/issues/78714) [Bug]: NixlBaseConnectorWorker.shutdown() calls executor.shutdown(wait=False) before deregister_memory(), racing with in-flight _nixl_handshake threads
-
-## Quantization
-
-### vllm-project/vllm
-
-- [Bug] 🆕 [#78776](https://github.com/vllm-project/vllm/issues/78776) [Bug]: [Weight Loader] NemotronH_Nano_VL_V2.load_weights discards submodule loaded_params and returns None, bypassing DefaultModelLoader missing-weight checks
+- [RFC] 🆕 [#63156](https://github.com/sgl-project/sglang/issues/63156) [RFC] Unified & Pluggable Multimodal Embedding Cache Offload for Colocated and EPD Deployments
 
 ## Distributed / TP / PP / EP
 
-### vllm-project/vllm
-
-- [Bug] 🆕 [#78775](https://github.com/vllm-project/vllm/issues/78775) [Bug]: Mistral 5 indexer heads are not padded when VLLM_USE_DEEP_GEMM=0, but scoring still uses DeepGEMM
-- [Bug] 🆕 [#78769](https://github.com/vllm-project/vllm/issues/78769) [Bug]: Molmo2 ImagePoolingAttention crashes on first forward when tensor parallel size > num_key_value_heads
-- [Feature] 🆕 [#78689](https://github.com/vllm-project/vllm/issues/78689) [Feature]: [EPD] Skip downloading language-only Hub shards for --mm-encoder-only
-
-## Serving / OpenAI API / Streaming
-
 ### sgl-project/sglang
 
-- [Bug] 🆕 [#62870](https://github.com/sgl-project/sglang/issues/62870) [Bug] [OpenAI] DecisionRequest.questions has no upper length bound, allowing request amplification on /v1/decisions
+- [Bug] 🆕 [#63167](https://github.com/sgl-project/sglang/issues/63167) [Bug] `WeightExporter.send_weights_to_remote_instance()` aborts mid-loop without signaling destination `load_model_from_remote_instance_by_nccl()`, causing collective mismatch / NCCL hang
+
+## New Model Integration
+
+### vllm-project/vllm
+
+- [Performance] 🆕 [#79070](https://github.com/vllm-project/vllm/issues/79070) [Performance] LoRA adapters with partial target coverage still execute LoRA kernels on every wrapped projection
+
+## Build / Install / Platform
+
+### vllm-project/vllm
+
+- [Feature] 🆕 [#79010](https://github.com/vllm-project/vllm/issues/79010) [Feature]: Support optional JSON indentation in vllm bench serve
