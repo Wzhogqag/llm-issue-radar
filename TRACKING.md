@@ -9,7 +9,7 @@
 
 # Tracking
 
-_4 issues tracked. Refreshed 2026-12-30 13:23 UTC._
+_4 issues tracked. Refreshed 2026-12-31 13:23 UTC._
 
 ## sgl-project/sglang#31424  [Perf] Speed up HiCache host buffer allocation: use `MAP_PRIVATE` + `madvise` instead of `MAP_SHARED | MAP_POPULATE`
 
@@ -67,3 +67,4 @@ _4 issues tracked. Refreshed 2026-12-30 13:23 UTC._
 - 2026-10-27 01:53 💬 commented by @github-actions[bot] — This issue has been automatically marked as stale because it has not had any activity within 90 days
 - 2026-11-27 01:39 💬 commented by @github-actions[bot] — This issue has been automatically closed due to inactivity. Please feel free to reopen if you feel i
 - 2026-11-27 01:39 ✅ closed by @github-actions[bot] — as `not_planned`
+- 2026-12-30 16:12 🔗 cross-referenced by @lucamotz — PR [https://github.com/vllm-project/vllm/pull/77792](https://github.com/vllm-project/vllm/pull/77792) (open)
